@@ -12,3 +12,36 @@ However this bring an important problem, you cannot use your database to its ful
 
 * Bring PostgreSQL powerfulness directly to the Frontend developer through the REST paradigm.
 * Allow maximum freedom of development and design for the database programmer.
+
+## Installation
+
+```
+npm install pg-manati --save
+```
+
+## Setup
+
+```javascript
+var manati = require('pg-manati');
+var app = manati(
+  process.env.DATABASE_URL || 'postgres://user@localhost/database', // your database connection string
+  'info' // the minumum log level that will be output
+);
+```
+
+You can extend Koa.js with your own generator. To add CORS for instance. See http://koajs.com/ for more info
+
+```javascript
+app.koa.use(require(require('koa-cors')()));
+```
+
+Initialize manati
+```javascript
+app.init(); // without authentication/authorization
+app.init({authentication: {}, authorization: {}}); // with built in authentication/authorization
+```
+
+Start manati
+```javascript
+app.start();
+```
