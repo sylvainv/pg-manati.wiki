@@ -18,7 +18,7 @@ This will create:
 
 Don't forget to change the user passwords.
 
-## Creating a table
+## Creating a table in the public schema
 
 ```sql
 CREATE TABLE users (
@@ -29,8 +29,12 @@ CREATE TABLE users (
 
 You can add automatically updated timestamps on the table.
 ```sql
-SELECT manati_utils.init_timestamps('manati_auth.tokens');
+SELECT manati_utils.init_timestamps('public.users');
 ```
 This will add `updated_at` and `created_at` `TIMESTAMP WITH TIME ZONE`. They will be automatically updated during creation/update of a record and cannot be overridden.
 
 The table will be available right away via the REST API upon creation. No need for extra code! You can add and remove data without delay.
+
+If you create your table within another schema you can access the table using `GET /data/<your-schema>.<your-table>` or specify a `search_path` for the connecting user.
+```sql
+```
