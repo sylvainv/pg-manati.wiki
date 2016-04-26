@@ -45,3 +45,47 @@ Start manati
 ```javascript
 app.start();
 ```
+
+### Example
+
+
+### Get some users data
+```
+GET /data/users?limit=2&name=like::J*
+```
+```json
+[{"name": "John", "age": 22}, {"name": "Jessie", "age": 30}]
+```
+
+### Update some users data
+```
+PATCH /data/users?name=eq::Jessie
+Content-Type application/json
+{
+  "age": 23
+}
+```
+```json
+[{"name": "John", "age": 22}, {"name": "Jessie", "age": 23}]
+```
+
+### Create some new data
+```
+POST /data/users
+Content-Type application/json
+{
+  "name": "Joe",
+  "age": 21
+}
+```
+```json
+[{"name": "Joe", "age": 21}]
+```
+
+### Delete some users data
+```
+GET /data/users?name=eq::John
+```
+```json
+[{"name": "John", "age": 22}]
+```
