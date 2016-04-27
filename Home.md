@@ -60,6 +60,8 @@ GET /data/users?limit=2&name=like::J*
 ### Update some users data
 ```
 PATCH /data/users?name=eq::Jessie
+```
+```
 Content-Type application/json
 {
   "age": 23
@@ -72,6 +74,8 @@ Content-Type application/json
 ### Create some new data
 ```
 POST /data/users
+```
+```
 Content-Type application/json
 {
   "name": "Joe",
