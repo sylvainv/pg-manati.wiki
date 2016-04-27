@@ -2,7 +2,11 @@
 
 The REST request are directly mapped to the tables, or views. A table/view name is of the form: `<table-name> := [<schema-name>.]<name-of-the-view-or-table>`. We will use the term table to refer to both table and view (including schema or not).
 
-### `GET /data/<table-name>` retrieve data from a table
+### Retrieve data from a table
+
+```
+GET /data/<table-name>
+```
 
 **Request**
 
@@ -24,7 +28,11 @@ See [#filter] on how to filter data you want to retrieve.
 ]
 ```
 
-### `POST /data/:table` insert records into a table
+### Insert records into a table
+
+```
+POST /data/<table-name>
+```
 
 **Request**
 
@@ -46,7 +54,11 @@ See [#filter] on how to filter data you want to retrieve.
 ]
 ```
 
-### `PATCH /data/<table-name>` update row from a table
+### Update row from a table
+
+```
+PATCH /data/<table-name>
+```
 
 **Request**
 
@@ -72,7 +84,11 @@ The data you updated will be returned.
 ]
 ```
 
-### `DELETE /data/<table-name>` delete rows from a table
+### Delete rows from a table
+
+```
+DELETE /data/<table-name>
+```
 
 **Request**
 
