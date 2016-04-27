@@ -28,6 +28,15 @@ See [#filter] on how to filter data you want to retrieve.
 ]
 ```
 
+**Example**
+
+```
+GET /data/users?limit=2&name=like::J*
+```
+```json
+[{"name": "John", "age": 22}, {"name": "Jessie", "age": 30}]
+```
+
 ### Insert records into a table
 
 ```
@@ -52,6 +61,19 @@ POST /data/<table-name>
   "updated_at": "2015-07-31T04:34:13.973Z"
  }
 ]
+```
+
+**Example**
+```
+POST /data/users
+Content-Type application/json
+{
+  "name": "Joe",
+  "age": 21
+}
+```
+```json
+[{"name": "Joe", "age": 21}]
 ```
 
 ### Update row from a table
@@ -84,6 +106,18 @@ The data you updated will be returned.
 ]
 ```
 
+**Example**
+```
+PATCH /data/users?name=eq::Jessie
+Content-Type application/json
+{
+  "age": 23
+}
+```
+```json
+[{"name": "John", "age": 22}, {"name": "Jessie", "age": 23}]
+```
+
 ### Delete rows from a table
 
 ```
@@ -110,6 +144,14 @@ The data you deleted will be returned.
   "name": "John"
  }
 ]
+```
+
+**Example**
+```
+GET /data/users?name=eq::John
+```
+```json
+[{"name": "John", "age": 22}]
 ```
 
 ### Filters
