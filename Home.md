@@ -35,6 +35,27 @@ You can extend Koa.js with your own generator. To add CORS for instance. See htt
 app.koa.use(require(require('koa-cors')()));
 ```
 
+Add plugins, a single
+```
+// add authentication routes to the list
+app.addPlugin('authentication');
+
+// add authentication middleware for all routes in the data router (route starting with /data)
+app.addPlugin('authorization');
+
+// add your own plugin
+app.addPlugin(require('manati-plugin'));
+```
+
+Setup manati
+```javascript
+if (process.argv[2] === '--setup') {
+  app.setup().then(() => {
+    console.log('Installation successfull');
+    process.exit(0);
+  })
+}
+```
 Initialize manati
 ```javascript
 app.init(); // without authentication/authorization
