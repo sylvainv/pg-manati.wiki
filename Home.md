@@ -32,7 +32,7 @@ var app = manati(
 You can extend Koa.js with your own generator. To add CORS for instance. See http://koajs.com/ for more info
 
 ```javascript
-app.koa.use(require(require('koa-cors')()));
+app.koa.use(require('koa-cors')());
 ```
 
 Add plugins, a single
@@ -58,8 +58,7 @@ if (process.argv[2] === '--setup') {
 ```
 Initialize manati
 ```javascript
-app.init(); // without authentication/authorization
-app.init({authentication: {}, authorization: {}}); // with built in authentication/authorization
+app.init();
 ```
 
 Start manati
@@ -109,7 +108,7 @@ Content-Type application/json
 
 ### Delete some users data
 ```
-GET /data/users?name=eq::John
+DELETE /data/users?name=eq::John
 ```
 ```json
 [{"name": "John", "age": 22}]
